@@ -39,6 +39,8 @@
     if (t) t.innerHTML = "La date limite de livraison avant la Saint-Valentin est passée. Les commandes restent ouvertes.";
     var s = $("[data-deadline-short]");
     if (s) s.textContent = "Livraison avant le 14 février non garantie pour les commandes passées après le " + dateFr + ".";
+    var hero = $("[data-deadline-short-hero]");
+    if (hero) hero.textContent = "Commandes ouvertes · livraison sous 48–72 h";
     var ti = $("[data-deadline-title]");
     if (ti) ti.textContent = "La date limite pour la Saint-Valentin est passée";
   }
@@ -140,7 +142,18 @@
   function showImage(src, alt) {
     if (mainImg.getAttribute("src") !== src) mainImg.src = src;
     if (alt) mainImg.alt = alt;
-    $$("[data-thumb]").forEach(function (t) { t.classList.toggle("is-active", t.dataset.thumb === src); });
+    $$("[data-pick]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      state.sku = "duo";
+      state.combo = a.dataset.pick;
+      $('input[name="product"][value="duo"]', form).checked = true;
+      var c = $('input[name="combo"][value="' + a.dataset.pick + '"]', form);
+      if (c) c.checked = true;
+      render();
+    });
+  });
+
+  $$("[data-thumb]").forEach(function (t) { t.classList.toggle("is-active", t.dataset.thumb === src); });
   }
   function label(c) { return C.colors[c].label; }
   function dot(c) { return '<i class="swatch__dot swatch__dot--' + c + '" aria-hidden="true"></i>'; }
@@ -189,6 +202,9 @@
     var cmp = $("[data-current-compare]");
     cmp.hidden = !p.compareAt;
     if (p.compareAt) cmp.textContent = money(p.compareAt);
+    var save = $("[data-save]");
+    save.hidden = !p.compareAt;
+    if (p.compareAt) save.textContent = "−" + money(p.compareAt - p.price);
 
     $$("[data-for]", form).forEach(function (el) { el.hidden = el.dataset.for !== state.sku; });
     $("[data-custom]", form).hidden = !(state.sku === "duo" && state.combo === "custom");
@@ -370,10 +386,17 @@
     new IntersectionObserver(function (en) { vis.buy = en[0].isIntersecting; upd(); }).observe(buy);
 
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+      entries.forEach(function (en) { if (en.isIntersecting) {
+        var t = en.target;
+        t.classList.add("is-in"); io.unobserve(t);
+        setTimeout(function () { t.style.transitionDelay = ""; }, 1500); // le survol ne doit pas hériter du délai
+      } });
     }, { rootMargin: "0px 0px -10% 0px" });
-    $$(".section__head, .card, .specs > div, .review-slot, .faq details, .deadline, .final__inner").forEach(function (el) {
-      el.classList.add("reveal"); io.observe(el);
+    $$(".section__head, .card, .specs > div, .promise, .faq details, .deadline, .final__inner, .story__copy, .story__media").forEach(function (el) {
+      el.classList.add("reveal");
+      var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.transitionDelay = Math.min(sib, 4) * 90 + "ms";
+      io.observe(el);
     });
   }
 
