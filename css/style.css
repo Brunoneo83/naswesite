@@ -439,3 +439,31 @@ p { margin: 0 0 1em; }
   .swatch { flex: 1 1 calc(33% - .6rem); }
   .swatch span { justify-content: center; padding: 0 .5rem; font-size: .8rem; }
 }
+
+/* ---------- Combinaisons du Duo ---------- */
+.combos { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .6rem; }
+.combo { position: relative; }
+.combo input { position: absolute; opacity: 0; pointer-events: none; }
+.combo > span {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem;
+  min-height: 92px; padding: .8rem .5rem; text-align: center; cursor: pointer;
+  border: 1px solid var(--line-dark); transition: border-color .2s, background .2s;
+}
+.combo:hover > span { border-color: rgba(217, 189, 133, .6); }
+.combo input:checked + span { border-color: var(--gold); background: rgba(184, 147, 90, .14); }
+.combo input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
+.combo__dots { display: flex; }
+.combo__dots .swatch__dot { width: 22px; height: 22px; }
+.combo__dots .swatch__dot + .swatch__dot { margin-left: -6px; box-shadow: -2px 0 0 var(--ink); }
+.combo__plus { width: 22px; height: 22px; border-radius: 50%; border: 1px dashed rgba(246, 241, 231, .5); display: grid; place-items: center; font-style: normal; font-size: .9rem; line-height: 1; color: var(--gold-light); }
+.combo__label { font-size: .88rem; }
+.combo__tag, .combo__hint { font-size: .66rem; letter-spacing: .06em; color: rgba(246, 241, 231, .55); }
+.combo__tag { color: var(--gold-light); text-transform: uppercase; letter-spacing: .12em; }
+.custom { padding: 1.2rem 1.2rem .2rem; margin: -.6rem 0 1.6rem; border: 1px dashed rgba(217, 189, 133, .35); }
+.segmented small b { font-weight: 600; color: var(--gold-light); }
+.selection { font-size: .9rem; color: rgba(246, 241, 231, .8); padding: .9rem 1rem; background: rgba(246, 241, 231, .05); border-left: 2px solid var(--gold); margin: 0 0 1rem; }
+.selection strong { color: var(--ivory); font-weight: 600; }
+
+/* Symbole : texte à côté de la photo jusqu'aux tablettes */
+@media (max-width: 960px) { .story { grid-template-columns: 1fr 1.2fr; gap: 2rem; } }
+@media (max-width: 680px) { .story { grid-template-columns: 1fr; } }

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/hero-couple.webp">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -75,7 +75,7 @@
     <!-- SYMBOLE -->
     <section class="section section--soft" id="symbole">
       <div class="container story">
-        <img class="photo story__img" src="assets/duo-poignets.webp" width="518" height="519" loading="lazy" alt="Deux poignets côte à côte, l'un avec le bracelet argenté, l'autre avec le bracelet doré">
+        <img class="photo story__img" src="assets/duo-poignets.webp" width="489" height="490" loading="lazy" alt="Deux poignets côte à côte, l'un avec le bracelet argenté, l'autre avec le bracelet doré">
         <div class="story__copy">
           <p class="eyebrow">Le symbole</p>
           <h2>Le nœud d'Hercule, symbole d'union depuis l'Antiquité</h2>
@@ -134,22 +134,38 @@
           <p class="buy__price"><span data-current-price>69 €</span> <s data-current-compare>78 €</s> <small>TTC</small></p>
 
           <fieldset class="choice">
-            <legend>Formule</legend>
-            <div class="segmented segmented--2" role="radiogroup">
-              <label><input type="radio" name="product" value="duo" checked><span>Le Duo <small>2 bracelets</small></span></label>
-              <label><input type="radio" name="product" value="solo"><span>Un bracelet</span></label>
+            <legend>1. Formule</legend>
+            <div class="segmented segmented--2">
+              <label><input type="radio" name="product" value="duo" checked><span>Le Duo <small>2 bracelets · <b data-price="duo">69 €</b></small></span></label>
+              <label><input type="radio" name="product" value="solo"><span>Un bracelet <small>1 bracelet · <b data-price="solo">39 €</b></small></span></label>
             </div>
           </fieldset>
 
-          <fieldset class="choice" data-slot="0">
-            <legend data-slot-legend>Premier bracelet : <b data-color-name>Doré</b></legend>
+          <!-- Duo : combinaisons prêtes -->
+          <fieldset class="choice" data-for="duo">
+            <legend>2. Combinaison</legend>
+            <div class="combos" data-combos></div>
+          </fieldset>
+
+          <!-- Duo sur mesure : une finition par bracelet -->
+          <div class="custom" data-custom hidden>
+            <fieldset class="choice" data-slot="0">
+              <legend>Premier bracelet : <b data-color-name></b></legend>
+              <div class="swatches" data-swatches></div>
+            </fieldset>
+            <fieldset class="choice" data-slot="1">
+              <legend>Second bracelet : <b data-color-name></b></legend>
+              <div class="swatches" data-swatches></div>
+            </fieldset>
+          </div>
+
+          <!-- Un bracelet : une finition -->
+          <fieldset class="choice" data-for="solo" data-slot="solo" hidden>
+            <legend>2. Finition : <b data-color-name></b></legend>
             <div class="swatches" data-swatches></div>
           </fieldset>
 
-          <fieldset class="choice" data-slot="1">
-            <legend data-slot-legend>Second bracelet : <b data-color-name>Argenté</b></legend>
-            <div class="swatches" data-swatches></div>
-          </fieldset>
+          <p class="selection" data-selection aria-live="polite"></p>
 
           <p class="buy__size">Taille unique réglable : 17 cm + chaîne d'extension de 5 cm.</p>
 
@@ -381,7 +397,7 @@
 
   <div class="toast" data-toast role="status" aria-live="polite"></div>
 
-  <script src="js/config.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/config.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
