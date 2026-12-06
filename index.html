@@ -9,19 +9,19 @@
   <meta property="og:description" content="Deux bracelets. Un même nœud. Le cadeau de Saint-Valentin 2027.">
   <meta property="og:type" content="product">
   <meta property="og:image" content="assets/duo-poignets.webp">
-  <meta name="theme-color" content="#0e0d0b">
+  <meta name="theme-color" content="#120b0c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/hero-couple.webp">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 
   <div class="test-banner" data-test-only>Site de démonstration — mode test, aucun paiement réel n'est effectué.</div>
 
   <div class="topbar">
-    <p class="topbar__text" data-deadline-text>Commandez avant le <strong>31 janvier</strong> pour recevoir votre duo avant la Saint-Valentin</p>
+    <p class="topbar__text" data-deadline-text><span class="only-lg">Commandez avant le <strong>31 janvier</strong> pour recevoir votre duo avant la Saint-Valentin</span><span class="only-sm">Livré avant la Saint-Valentin si commandé avant le <strong>31/01</strong></span></p>
     <div class="countdown countdown--mini" data-countdown aria-label="Temps restant pour commander">
       <span><b data-cd="d">--</b>j</span><span><b data-cd="h">--</b>h</span><span><b data-cd="m">--</b>m</span><span><b data-cd="s">--</b>s</span>
     </div>
@@ -50,38 +50,77 @@
 
     <!-- HERO -->
     <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow">Saint-Valentin 2027 · Bracelets couple</p>
-          <h1>Deux bracelets.<br><em>Un même nœud.</em></h1>
-          <p class="hero__lead">Un bracelet pour vous, un pour la personne que vous aimez. Au centre de chacun, le même nœud : il se resserre quand on tire dessus, et c'est pour ça qu'il symbolise depuis toujours un lien solide.</p>
-          <div class="hero__cta">
-            <a href="#acheter" class="btn btn--gold">Offrir le Duo — <span data-price="duo">69 €</span></a>
-            <a href="#symbole" class="btn btn--ghost">Le symbole</a>
+          <p class="pill"><span class="pill__heart" aria-hidden="true">♥</span> Saint-Valentin 2027</p>
+          <h1>Deux bracelets.<br><em class="shine">Un même nœud.</em></h1>
+          <p class="hero__lead">Un bracelet pour vous, un pour la personne que vous aimez. Au centre, le nœud d'Hercule, symbole des unions depuis l'Antiquité.</p>
+
+          <div class="offer">
+            <div class="offer__info">
+              <span class="offer__label">Le Duo · 2 bracelets + écrin</span>
+              <span class="offer__price"><b data-price="duo">69 €</b> <s data-compare="duo">78 €</s></span>
+            </div>
+            <a href="#acheter" class="btn btn--gold btn--shine">Offrir le Duo <span class="arrow" aria-hidden="true">→</span></a>
           </div>
-          <ul class="reassurance">
-            <li>Taille réglable</li>
-            <li>Écrin cadeau inclus</li>
-            <li>Livraison offerte en France</li>
-            <li>Retours 14 jours</li>
+          <p class="hero__deadline" data-deadline-short-hero>
+            <span class="dot-live" aria-hidden="true"></span>
+            Livré avant le 14 février · encore
+            <span class="countdown countdown--inline" data-countdown><b data-cd="d">--</b>j <b data-cd="h">--</b>h <b data-cd="m">--</b>m <b data-cd="s">--</b>s</span>
+          </p>
+
+          <ul class="trust">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1Zm0 0c2-4 6-4 6-1s-6 1-6 1Z"/></svg>Écrin cadeau</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h12v10H2zM14 10h4l3 3v4h-7z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>Livraison offerte</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M14 9l3 3-3 3M10 9l-3 3 3 3"/></svg>Taille réglable</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg>Retours 14 jours</li>
           </ul>
         </div>
+
         <div class="hero__visual">
-          <img class="photo photo--hero" src="assets/hero-couple.webp" width="575" height="575" alt="Un couple souriant, chacun portant un bracelet nœud au poignet">
+          <img class="hero__img" src="assets/hero-couple.webp" width="575" height="575" alt="Un couple souriant, chacun portant un bracelet nœud au poignet">
+          <div class="seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+              <text><textPath href="#circle">NŒUD D'HERCULE · SYMBOLE D'UNION · </textPath></text>
+            </svg>
+            <span>♥</span>
+          </div>
+          <figure class="hero__chip">
+            <img src="assets/bicolore.webp" alt="" width="569" height="360">
+            <figcaption><b>Aussi en</b> bicolore</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
+    <!-- BANDEAU DÉFILANT -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Livré avant la Saint-Valentin</span><i>✦</i><span>Écrin cadeau inclus</span><i>✦</i><span>Livraison offerte en France</span><i>✦</i><span>Taille unique réglable</span><i>✦</i><span>Retours sous 14 jours</span><i>✦</i>
+        <span>Livré avant la Saint-Valentin</span><i>✦</i><span>Écrin cadeau inclus</span><i>✦</i><span>Livraison offerte en France</span><i>✦</i><span>Taille unique réglable</span><i>✦</i><span>Retours sous 14 jours</span><i>✦</i>
+      </div>
+    </div>
+
     <!-- SYMBOLE -->
-    <section class="section section--soft" id="symbole">
+    <section class="section section--ivory" id="symbole">
       <div class="container story">
-        <img class="photo story__img" src="assets/duo-poignets.webp" width="518" height="519" loading="lazy" alt="Deux poignets côte à côte, l'un avec le bracelet argenté, l'autre avec le bracelet doré">
+        <div class="story__media">
+          <img class="story__img" src="assets/duo-poignets.webp" width="489" height="490" loading="lazy" alt="Deux poignets côte à côte, l'un avec le bracelet argenté, l'autre avec le bracelet doré">
+          <blockquote class="story__quote">« Le marié seul pouvait le défaire. »</blockquote>
+        </div>
         <div class="story__copy">
           <p class="eyebrow">Le symbole</p>
-          <h2>Le nœud d'Hercule, symbole d'union depuis l'Antiquité</h2>
+          <h2>Le nœud d'Hercule, <em>symbole d'union</em> depuis l'Antiquité</h2>
           <p>Dans la Rome antique, la ceinture des mariées était fermée par ce nœud. Le marié seul pouvait le défaire.</p>
           <p>Deux cordons qui s'enlacent sans jamais se confondre : il était tout trouvé pour un bracelet de couple. Chacun porte le sien, avec ce même nœud au centre.</p>
-          <a href="#acheter" class="btn btn--ghost">Choisir nos finitions</a>
+          <dl class="stats">
+            <div><dt>2</dt><dd>bracelets</dd></div>
+            <div><dt>1</dt><dd>même nœud</dd></div>
+            <div><dt>3</dt><dd>finitions</dd></div>
+          </dl>
+          <a href="#acheter" class="btn btn--dark">Composer notre Duo <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -91,25 +130,34 @@
       <div class="container">
         <header class="section__head">
           <p class="eyebrow">Trois finitions</p>
-          <h2>À chacun son éclat</h2>
-          <p class="section__lead">Le même bracelet, en trois finitions. Choisissez la même pour vous deux, ou une différente pour chacun : deux styles, un même nœud.</p>
+          <h2>À chacun <em>son éclat</em></h2>
+          <p class="section__lead">Le même bracelet, en trois finitions. La même pour vous deux, ou une différente pour chacun.</p>
         </header>
         <div class="trio">
-          <article class="card">
+          <article class="card card--or">
             <div class="card__img"><img src="assets/or.webp" width="569" height="360" loading="lazy" alt="Bracelet nœud finition dorée"></div>
-            <h3>Doré</h3>
-            <p>Chaleureux et lumineux. La finition la plus classique.</p>
+            <div class="card__body">
+              <h3>Doré</h3>
+              <p>Chaleureux et lumineux. La finition la plus classique.</p>
+              <a href="#acheter" class="card__link" data-pick="or">Choisir le doré <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
           </article>
-          <article class="card card--featured">
+          <article class="card card--bicolore card--featured">
             <span class="badge">La plus symbolique</span>
             <div class="card__img"><img src="assets/bicolore.webp" width="569" height="360" loading="lazy" alt="Bracelet nœud bicolore, moitié doré, moitié argenté"></div>
-            <h3>Bicolore</h3>
-            <p>Un cordon doré et un cordon argenté, noués en un seul nœud : à lui seul, il raconte votre histoire à deux.</p>
+            <div class="card__body">
+              <h3>Bicolore</h3>
+              <p>Un cordon doré, un cordon argenté, noués en un seul nœud : votre histoire à deux, en un bijou.</p>
+              <a href="#acheter" class="card__link" data-pick="bicolore">Choisir le bicolore <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
           </article>
-          <article class="card">
+          <article class="card card--argent">
             <div class="card__img"><img src="assets/argent.webp" width="569" height="360" loading="lazy" alt="Bracelet nœud finition argentée"></div>
-            <h3>Argenté</h3>
-            <p>Sobre et moderne. Idéale pour un style plus masculin.</p>
+            <div class="card__body">
+              <h3>Argenté</h3>
+              <p>Sobre et moderne. Idéale pour un style plus masculin.</p>
+              <a href="#acheter" class="card__link" data-pick="argent">Choisir l'argenté <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
           </article>
         </div>
       </div>
@@ -131,29 +179,45 @@
         <form class="buy__panel" data-buy-form novalidate>
           <p class="eyebrow">Bracelet couple · Nœud d'Hercule</p>
           <h2 class="buy__title" data-product-title>Le Duo Lien</h2>
-          <p class="buy__price"><span data-current-price>69 €</span> <s data-current-compare>78 €</s> <small>TTC</small></p>
+          <p class="buy__price"><span data-current-price>69 €</span> <s data-current-compare>78 €</s> <span class="save" data-save>−9 €</span> <small>TTC</small></p>
 
           <fieldset class="choice">
-            <legend>Formule</legend>
-            <div class="segmented segmented--2" role="radiogroup">
-              <label><input type="radio" name="product" value="duo" checked><span>Le Duo <small>2 bracelets</small></span></label>
-              <label><input type="radio" name="product" value="solo"><span>Un bracelet</span></label>
+            <legend>1. Formule</legend>
+            <div class="segmented segmented--2">
+              <label><input type="radio" name="product" value="duo" checked><span>Le Duo <small>2 bracelets · <b data-price="duo">69 €</b></small></span></label>
+              <label><input type="radio" name="product" value="solo"><span>Un bracelet <small>1 bracelet · <b data-price="solo">39 €</b></small></span></label>
             </div>
           </fieldset>
 
-          <fieldset class="choice" data-slot="0">
-            <legend data-slot-legend>Premier bracelet : <b data-color-name>Doré</b></legend>
+          <!-- Duo : combinaisons prêtes -->
+          <fieldset class="choice" data-for="duo">
+            <legend>2. Combinaison</legend>
+            <div class="combos" data-combos></div>
+          </fieldset>
+
+          <!-- Duo sur mesure : une finition par bracelet -->
+          <div class="custom" data-custom hidden>
+            <fieldset class="choice" data-slot="0">
+              <legend>Premier bracelet : <b data-color-name></b></legend>
+              <div class="swatches" data-swatches></div>
+            </fieldset>
+            <fieldset class="choice" data-slot="1">
+              <legend>Second bracelet : <b data-color-name></b></legend>
+              <div class="swatches" data-swatches></div>
+            </fieldset>
+          </div>
+
+          <!-- Un bracelet : une finition -->
+          <fieldset class="choice" data-for="solo" data-slot="solo" hidden>
+            <legend>2. Finition : <b data-color-name></b></legend>
             <div class="swatches" data-swatches></div>
           </fieldset>
 
-          <fieldset class="choice" data-slot="1">
-            <legend data-slot-legend>Second bracelet : <b data-color-name>Argenté</b></legend>
-            <div class="swatches" data-swatches></div>
-          </fieldset>
+          <p class="selection" data-selection aria-live="polite"></p>
 
           <p class="buy__size">Taille unique réglable : 17 cm + chaîne d'extension de 5 cm.</p>
 
-          <button type="submit" class="btn btn--gold btn--block">Ajouter au panier</button>
+          <button type="submit" class="btn btn--gold btn--shine btn--block btn--lg">Ajouter au panier <span class="arrow" aria-hidden="true">→</span></button>
           <p class="buy__deadline" data-deadline-short>Livré avant le 14 février pour toute commande passée avant le 31 janvier.</p>
 
           <ul class="buy__perks">
@@ -189,7 +253,7 @@
     <!-- COMPTE À REBOURS -->
     <section class="section section--deadline">
       <div class="container deadline">
-        <p class="eyebrow">Saint-Valentin · Dimanche 14 février 2027</p>
+        <p class="eyebrow">♥ Saint-Valentin · Dimanche 14 février 2027</p>
         <h2 data-deadline-title>Il reste peu de temps pour commander</h2>
         <div class="countdown countdown--big" data-countdown>
           <div><b data-cd="d">--</b><span>jours</span></div>
@@ -198,21 +262,38 @@
           <div><b data-cd="s">--</b><span>secondes</span></div>
         </div>
         <p class="deadline__note">Les commandes passées avant le 31 janvier à minuit sont livrées avant la Saint-Valentin.</p>
-        <a href="#acheter" class="btn btn--gold">Je commande notre Duo</a>
+        <a href="#acheter" class="btn btn--light btn--shine">Je commande notre Duo <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
 
-    <!-- AVIS : emplacements, aucun faux avis -->
-    <section class="section" id="avis">
+    <!-- ENGAGEMENTS (en attendant de vrais avis clients vérifiés) -->
+    <section class="section" id="engagements">
       <div class="container">
         <header class="section__head">
-          <p class="eyebrow">Avis clients</p>
-          <h2>Ils ont offert le Duo</h2>
+          <p class="eyebrow">Nos engagements</p>
+          <h2>Offrez <em>l'esprit tranquille</em></h2>
         </header>
-        <div class="reviews">
-          <div class="review-slot">Emplacement avis client vérifié</div>
-          <div class="review-slot">Emplacement avis client vérifié</div>
-          <div class="review-slot">Emplacement avis client vérifié</div>
+        <div class="promises">
+          <div class="promise">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg>
+            <h3>Livré à temps</h3>
+            <p>Commandé avant le 31 janvier, livré avant le 14 février.</p>
+          </div>
+          <div class="promise">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1Zm0 0c2-4 6-4 6-1s-6 1-6 1Z"/></svg>
+            <h3>Prêt à offrir</h3>
+            <p>Écrin cadeau inclus, sans le prix dans le colis.</p>
+          </div>
+          <div class="promise">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg>
+            <h3>14 jours pour changer d'avis</h3>
+            <p>Retour possible, bijou non porté, dans son écrin.</p>
+          </div>
+          <div class="promise">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <h3>Paiement sécurisé</h3>
+            <p>Vos données bancaires ne sont jamais stockées.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -256,10 +337,12 @@
     </section>
 
     <!-- CTA FINAL -->
-    <section class="section section--dark final">
+    <section class="final">
+      <img class="final__bg" src="assets/duo-mains.webp" alt="" loading="lazy">
       <div class="container final__inner">
-        <h2>Cette année, offrez un lien qui se porte à deux.</h2>
-        <a href="#acheter" class="btn btn--gold">Offrir le Duo — <span data-price="duo">69 €</span></a>
+        <p class="eyebrow">Saint-Valentin 2027</p>
+        <h2>Cette année, offrez un lien <em>qui se porte à deux.</em></h2>
+        <a href="#acheter" class="btn btn--gold btn--shine btn--lg">Offrir le Duo — <span data-price="duo">69 €</span> <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
@@ -381,7 +464,7 @@
 
   <div class="toast" data-toast role="status" aria-live="polite"></div>
 
-  <script src="js/config.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/config.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>

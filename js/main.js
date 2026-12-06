@@ -39,6 +39,8 @@
     if (t) t.innerHTML = "La date limite de livraison avant la Saint-Valentin est passée. Les commandes restent ouvertes.";
     var s = $("[data-deadline-short]");
     if (s) s.textContent = "Livraison avant le 14 février non garantie pour les commandes passées après le " + dateFr + ".";
+    var hero = $("[data-deadline-short-hero]");
+    if (hero) hero.textContent = "Commandes ouvertes · livraison sous 48–72 h";
     var ti = $("[data-deadline-title]");
     if (ti) ti.textContent = "La date limite pour la Saint-Valentin est passée";
   }
@@ -128,47 +130,104 @@
   /* ---------- Sélecteur produit + finitions ---------- */
   var form = $("[data-buy-form]");
   var mainImg = $("[data-gallery-main]");
-  var chosen = C.defaultColors.slice();
+  var state = {
+    sku: "duo",
+    combo: C.defaultCombo,
+    custom: C.defaultColors.slice(), // finitions du Duo sur mesure
+    solo: C.defaultColors[0],        // finition du bracelet seul
+  };
+  var comboById = {};
+  C.combos.forEach(function (c) { comboById[c.id] = c; });
 
   function showImage(src, alt) {
     if (mainImg.getAttribute("src") !== src) mainImg.src = src;
     if (alt) mainImg.alt = alt;
-    $$("[data-thumb]").forEach(function (t) { t.classList.toggle("is-active", t.dataset.thumb === src); });
-  }
-  function colorAlt(c) { return "Bracelet " + C.productName + ", finition " + C.colors[c].label.toLowerCase(); }
-
-  // Pastilles de finition, générées depuis la config
-  $$("[data-slot]", form).forEach(function (fs) {
-    var i = +fs.dataset.slot;
-    $("[data-swatches]", fs).innerHTML = Object.keys(C.colors).map(function (k) {
-      return '<label class="swatch"><input type="radio" name="color-' + i + '" value="' + k + '"' + (chosen[i] === k ? " checked" : "") + ">" +
-        '<span><i class="swatch__dot swatch__dot--' + k + '" aria-hidden="true"></i>' + C.colors[k].label + "</span></label>";
-    }).join("");
-    fs.addEventListener("change", function (e) {
-      chosen[i] = e.target.value;
-      $("[data-color-name]", fs).textContent = C.colors[chosen[i]].label;
-      showImage(C.colors[chosen[i]].image, colorAlt(chosen[i]));
+    $$("[data-pick]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      state.sku = "duo";
+      state.combo = a.dataset.pick;
+      $('input[name="product"][value="duo"]', form).checked = true;
+      var c = $('input[name="combo"][value="' + a.dataset.pick + '"]', form);
+      if (c) c.checked = true;
+      render();
     });
   });
 
-  function currentSku() { return $('input[name="product"]:checked', form).value; }
-  function syncProduct() {
-    var sku = currentSku(), p = C.products[sku];
+  $$("[data-thumb]").forEach(function (t) { t.classList.toggle("is-active", t.dataset.thumb === src); });
+  }
+  function label(c) { return C.colors[c].label; }
+  function dot(c) { return '<i class="swatch__dot swatch__dot--' + c + '" aria-hidden="true"></i>'; }
+
+  // Couleurs actuellement sélectionnées, selon la formule
+  function selectedColors() {
+    if (state.sku === "solo") return [state.solo];
+    return state.combo === "custom" ? state.custom.slice() : comboById[state.combo].colors.slice();
+  }
+
+  // Combinaisons du Duo
+  $("[data-combos]").innerHTML = C.combos.map(function (c) {
+    var visual = c.colors ? dot(c.colors[0]) + dot(c.colors[1]) : '<i class="combo__plus" aria-hidden="true">+</i>';
+    return '<label class="combo"><input type="radio" name="combo" value="' + c.id + '"' + (c.id === state.combo ? " checked" : "") + ">" +
+      '<span><span class="combo__dots">' + visual + "</span>" +
+      '<span class="combo__label">' + c.label + "</span>" +
+      (c.tag ? '<small class="combo__tag">' + c.tag + "</small>" : "") +
+      (c.hint ? '<small class="combo__hint">' + c.hint + "</small>" : "") +
+      "</span></label>";
+  }).join("");
+
+  // Pastilles de finition (Duo sur mesure : slots 0 et 1 ; bracelet seul : slot "solo")
+  $$("[data-slot]", form).forEach(function (fs) {
+    var slot = fs.dataset.slot;
+    var current = slot === "solo" ? state.solo : state.custom[+slot];
+    $("[data-swatches]", fs).innerHTML = Object.keys(C.colors).map(function (k) {
+      return '<label class="swatch"><input type="radio" name="color-' + slot + '" value="' + k + '"' + (current === k ? " checked" : "") + ">" +
+        "<span>" + dot(k) + label(k) + "</span></label>";
+    }).join("");
+    fs.addEventListener("change", function (e) {
+      if (slot === "solo") state.solo = e.target.value; else state.custom[+slot] = e.target.value;
+      state.last = e.target.value;
+      render();
+    });
+  });
+
+  $$('input[name="product"]', form).forEach(function (r) {
+    r.addEventListener("change", function () { state.sku = r.value; render(); });
+  });
+  $("[data-combos]").addEventListener("change", function (e) { state.combo = e.target.value; render(); });
+
+  function render() {
+    var p = C.products[state.sku], colors = selectedColors();
     $("[data-product-title]").textContent = p.name;
     $("[data-current-price]").textContent = money(p.price);
     var cmp = $("[data-current-compare]");
     cmp.hidden = !p.compareAt;
     if (p.compareAt) cmp.textContent = money(p.compareAt);
+    var save = $("[data-save]");
+    save.hidden = !p.compareAt;
+    if (p.compareAt) save.textContent = "−" + money(p.compareAt - p.price);
+
+    $$("[data-for]", form).forEach(function (el) { el.hidden = el.dataset.for !== state.sku; });
+    $("[data-custom]", form).hidden = !(state.sku === "duo" && state.combo === "custom");
     $$("[data-slot]", form).forEach(function (fs) {
-      var i = +fs.dataset.slot;
-      fs.hidden = i >= p.slots;
-      $("[data-slot-legend]", fs).firstChild.textContent = p.slots === 1 ? "Finition : " : (i === 0 ? "Premier bracelet : " : "Second bracelet : ");
+      var s = fs.dataset.slot;
+      $("[data-color-name]", fs).textContent = label(s === "solo" ? state.solo : state.custom[+s]);
     });
-    if (sku === "duo") showImage(p.image, "Le Duo " + C.productName + " : deux bracelets nœud");
-    else showImage(C.colors[chosen[0]].image, colorAlt(chosen[0]));
+
+    // Récapitulatif de la sélection
+    $("[data-selection]").innerHTML = "Votre sélection : <strong>" +
+      (state.sku === "solo" ? "1 bracelet " + label(colors[0]).toLowerCase()
+        : colors[0] === colors[1] ? "2 bracelets " + label(colors[0]).toLowerCase() + "s"
+        : "1 bracelet " + label(colors[0]).toLowerCase() + " + 1 bracelet " + label(colors[1]).toLowerCase()) +
+      "</strong> · " + money(p.price);
+
+    // Photo correspondante
+    var combo = comboById[state.combo];
+    if (state.sku === "duo" && combo.image) showImage(combo.image, "Le Duo : bracelet doré et bracelet argenté");
+    else if (state.sku === "duo" && colors.slice().sort().join() === "argent,or") showImage(C.products.duo.image, "Le Duo : bracelet doré et bracelet argenté");
+    else if (state.sku === "duo" && colors[0] !== colors[1]) showImage(C.colors[state.last || colors[0]].image, "Bracelet " + C.productName + ", finition " + label(state.last || colors[0]).toLowerCase());
+    else showImage(C.colors[colors[0]].image, "Bracelet " + C.productName + ", finition " + label(colors[0]).toLowerCase());
   }
-  $$('input[name="product"]', form).forEach(function (r) { r.addEventListener("change", syncProduct); });
-  syncProduct();
+  render();
 
   $$("[data-thumb]").forEach(function (t) {
     t.addEventListener("click", function () { showImage(t.dataset.thumb, t.dataset.alt); });
@@ -176,9 +235,8 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var sku = currentSku();
-    addToCart(sku, chosen.slice(0, C.products[sku].slots));
-    toast(C.products[sku].name + " ajouté au panier");
+    addToCart(state.sku, selectedColors());
+    toast(C.products[state.sku].name + " ajouté au panier");
     openLayer(drawer);
   });
 
@@ -328,10 +386,17 @@
     new IntersectionObserver(function (en) { vis.buy = en[0].isIntersecting; upd(); }).observe(buy);
 
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+      entries.forEach(function (en) { if (en.isIntersecting) {
+        var t = en.target;
+        t.classList.add("is-in"); io.unobserve(t);
+        setTimeout(function () { t.style.transitionDelay = ""; }, 1500); // le survol ne doit pas hériter du délai
+      } });
     }, { rootMargin: "0px 0px -10% 0px" });
-    $$(".section__head, .card, .specs > div, .review-slot, .faq details, .deadline, .final__inner").forEach(function (el) {
-      el.classList.add("reveal"); io.observe(el);
+    $$(".section__head, .card, .specs > div, .promise, .faq details, .deadline, .final__inner, .story__copy, .story__media").forEach(function (el) {
+      el.classList.add("reveal");
+      var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.transitionDelay = Math.min(sib, 4) * 90 + "ms";
+      io.observe(el);
     });
   }
 

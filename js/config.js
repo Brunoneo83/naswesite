@@ -43,6 +43,15 @@ window.LB_CONFIG = {
     argent: { label: "Argenté", image: "assets/argent.webp" },
     bicolore: { label: "Bicolore", image: "assets/bicolore.webp" },
   },
+  // Combinaisons proposées pour le Duo ("custom" = une finition au choix par bracelet).
+  combos: [
+    { id: "mix", label: "Doré + Argenté", colors: ["or", "argent"], image: "assets/duo-packshot.webp", tag: "Le classique" },
+    { id: "or", label: "2 × Doré", colors: ["or", "or"] },
+    { id: "argent", label: "2 × Argenté", colors: ["argent", "argent"] },
+    { id: "bicolore", label: "2 × Bicolore", colors: ["bicolore", "bicolore"] },
+    { id: "custom", label: "Sur mesure", hint: "Une finition par bracelet" },
+  ],
+  defaultCombo: "mix",
   defaultColors: ["or", "argent"],
 
   // Mode "live" : liens de paiement réels (ex. Stripe Payment Links), un par produit.
