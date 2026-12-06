@@ -10,7 +10,7 @@ window.LB_CONFIG = {
   mode: "test",
 
   brand: "Lovebijoux",
-  productName: "Duo", // Nom provisoire de la collection, à remplacer.
+  productName: "Lien", // Nom provisoire du bracelet, à valider.
 
   // Date limite de commande pour une livraison avant la Saint-Valentin (heure de Paris).
   orderDeadline: "2027-01-31T23:59:59+01:00",
@@ -22,21 +22,29 @@ window.LB_CONFIG = {
   // PRIX PROVISOIRES — à valider selon le coût fournisseur.
   products: {
     duo: {
-      name: "Le Duo — Elle & Lui",
-      short: "Les deux bracelets",
-      price: 169,
-      compareAt: 188, // somme des deux pièces seules
-      sizes: ["elle", "lui"],
+      name: "Le Duo Lien",
+      short: "Deux bracelets, un écrin",
+      price: 69,
+      compareAt: 78, // prix de deux bracelets achetés séparément
+      slots: 2,
+      image: "assets/duo-packshot.webp",
     },
-    elle: { name: "Bracelet Elle", short: "Version féminine", price: 89, sizes: ["elle"] },
-    lui: { name: "Bracelet Lui", short: "Version masculine", price: 99, sizes: ["lui"] },
+    solo: {
+      name: "Bracelet Lien",
+      short: "Un bracelet, un écrin",
+      price: 39,
+      slots: 1,
+    },
   },
 
-  sizeGuide: {
-    elle: { S: "14 – 15,5 cm", M: "15,5 – 17 cm", L: "17 – 18,5 cm" },
-    lui: { S: "17 – 18,5 cm", M: "18,5 – 20 cm", L: "20 – 21,5 cm" },
+  // Finitions disponibles (une photo produit par finition).
+  colors: {
+    or: { label: "Doré", image: "assets/or.webp" },
+    argent: { label: "Argenté", image: "assets/argent.webp" },
+    bicolore: { label: "Bicolore", image: "assets/bicolore.webp" },
   },
+  defaultColors: ["or", "argent"],
 
   // Mode "live" : liens de paiement réels (ex. Stripe Payment Links), un par produit.
-  liveCheckoutLinks: { duo: "", elle: "", lui: "" },
+  liveCheckoutLinks: { duo: "", solo: "" },
 };

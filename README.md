@@ -27,12 +27,18 @@ python3 -m http.server 8000
 - Aucune donnée n'est envoyée ni stockée (le panier seul est gardé dans le navigateur).
 - Un bandeau signale le mode test sur tout le site.
 
+## Produit actuel
+
+Bracelet unisexe « Lien » (nom provisoire) : double chaîne serpent, nœud d'Hercule, 17 cm + 5 cm d'extension, 3 finitions (doré, argenté, bicolore). Formules : Duo (2 bracelets, finition au choix pour chacun) ou bracelet seul.
+
 ## Passer en production (checklist)
 
-1. **Produit** : nom du bracelet, motif commun, épaisseur du plaqué or (microns) et métal de base → remplacer les `[…]` surlignés dans `index.html`.
-   ⚠️ En France, l'appellation « plaqué or » est réglementée (épaisseur minimale d'or). En dessous, on parle de « doré ». À vérifier avec le fournisseur avant d'écrire « plaqué or ».
-2. **Prix** : ajuster `products` dans `js/config.js` (prix actuels provisoires : Duo 169 €, Elle 89 €, Lui 99 €).
-3. **Photos** : remplacer les blocs `.photo-slot` par des `<img>` (format WebP, ~1600 px, attribut `alt`).
+1. **Matière** : obtenir du fournisseur la fiche technique écrite (acier 316L ? argent 925 ? épaisseur de dorure, certificat nickel REACH).
+   ⚠️ Les annonces fournies se contredisent (« acier inoxydable » vs « argent S925 », poinçon S925 visible sur les photos). On n'écrit que ce qui est prouvé.
+   ⚠️ « Plaqué or » est une appellation réglementée en France (épaisseur minimale d'or). Une dorure PVD sur acier ne l'atteint généralement pas : le site dit donc « finition dorée ». « Argenté » ≠ « argent » (le métal).
+   ⚠️ « Hypoallergénique » et « sans nickel » : uniquement avec certificat.
+2. **Prix** : ajuster `products` dans `js/config.js` (provisoires : Duo 69 €, seul 39 €).
+3. **Photos** : les photos actuelles viennent d'annonces de vendeurs tiers. Avant la mise en ligne réelle : autorisation écrite du fournisseur ou photos propres. Viser 1600 px minimum (les actuelles font ~575 px). Retirer de toute façon le poinçon « S925 » si le produit est en acier.
 4. **Paiement** : créer 3 Stripe Payment Links (Duo, Elle, Lui) avec choix de taille en champ personnalisé, les coller dans `liveCheckoutLinks`, puis passer `mode: "live"`.
    Limite connue : un Payment Link = un produit. Pour un panier multi-produits réel, passer à Stripe Checkout (petite fonction serveur) ou à Shopify Buy Button.
 5. **Légal** : compléter les 3 pages de `legal/` (SIRET, hébergeur, médiateur, adresse de retour, formulaire de rétractation).
